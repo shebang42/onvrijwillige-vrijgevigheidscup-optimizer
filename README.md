@@ -24,11 +24,30 @@ Before deploying, customize these values in the payload files:
 
 ## How to use
 
+### USB Rubber Ducky
+
 1. Install the [DuckEncoder](https://github.com/hak5/usbrubberducky-payloads) or use
    the Hak5 web encoder
 2. Compile the payload: `java -jar duckencoder.jar -i payload_macos.txt -o inject.bin`
 3. Copy `inject.bin` to the Rubber Ducky's micro SD card
 4. Insert the Rubber Ducky into an unlocked target machine
+
+### Arduino Pro Micro (budget alternative)
+
+The [Arduino Pro Micro](https://www.sparkfun.com/products/12640) (ATmega32U4) supports
+native USB HID and is a fraction of the cost (~$5-8). It requires translating the
+DuckyScript payloads to Arduino sketches using the `Keyboard.h` library.
+
+1. Install the [Arduino IDE](https://www.arduino.cc/en/software)
+2. Select board **Arduino Leonardo** (compatible with the Pro Micro's ATmega32U4)
+3. Translate the payload to an Arduino sketch -- for example, `DELAY 500` becomes
+   `delay(500);` and `STRING Hello` becomes `Keyboard.print("Hello");`
+4. Use `Keyboard.press()` and `Keyboard.releaseAll()` for modifier key combos
+5. Upload the sketch to the Pro Micro
+6. Plug the Pro Micro into an unlocked target machine
+
+A [DuckyScript-to-Arduino converter](https://github.com/mame82/duck2spark) can help
+automate the translation.
 
 ## Keyboard shortcut reference
 
