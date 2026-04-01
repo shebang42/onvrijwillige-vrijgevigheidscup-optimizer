@@ -1,0 +1,67 @@
+REM ============================================================
+REM Onvrijwillige Vrijgevigheidscup - macOS Mail Payload
+REM ============================================================
+REM Sends an email via Apple Mail announcing cake because the
+REM user left their laptop unlocked.
+REM
+REM CONFIGURATION:
+REM   - RECIPIENT: Change the email address on the TO line
+REM   - SUBJECT: Change the subject line
+REM   - MESSAGE: Customize the message body
+REM   - DELAYS: Adjust if Mail is slow to open
+REM ============================================================
+
+REM Wait for the Ducky to be recognized as a keyboard
+DELAY 2000
+
+REM --- Step 1: Open Mail via Spotlight ---
+GUI SPACE
+DELAY 700
+STRING Mail
+DELAY 500
+ENTER
+
+REM Wait for Mail to open
+DELAY 3000
+
+REM --- Step 2: Create a new email ---
+REM Cmd+N opens a new message compose window
+GUI n
+DELAY 1500
+
+REM --- Step 3: Fill in the To field (already focused in new message) ---
+REM CHANGE THIS to your team's distribution list or recipient
+STRING team@example.com
+DELAY 300
+ENTER
+DELAY 300
+
+REM --- Step 4: Move to Subject field ---
+TAB
+DELAY 200
+
+REM Type the subject
+STRING Taart volgende week!
+DELAY 300
+
+REM --- Step 5: Move to the message body ---
+TAB
+DELAY 200
+
+REM Type the message
+STRING Hoi team,
+ENTER
+ENTER
+STRING Ik had mijn laptop niet op slot staan en ben betrapt...
+ENTER
+STRING Dus ik trakteer volgende week op taart!
+ENTER
+ENTER
+STRING Welke smaak willen jullie?
+ENTER
+ENTER
+STRING Groetjes
+
+REM --- Step 6: Send the email ---
+DELAY 500
+GUI SHIFT d
