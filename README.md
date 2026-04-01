@@ -9,15 +9,18 @@ a friendly message gets sent to your team announcing you'll bring cake next week
 |------|----------|-------------|
 | `payload_macos.txt` | macOS | Opens Teams via Spotlight, navigates to channel, sends message |
 | `payload_windows.txt` | Windows | Opens Teams via Start menu search, navigates to channel, sends message |
+| `payload_macos_mail.txt` | macOS | Sends email via Apple Mail |
+| `payload_macos_outlook.txt` | macOS | Sends email via Microsoft Outlook for Mac |
+| `payload_windows_outlook.txt` | Windows | Sends email via Microsoft Outlook |
 
 ## Configuration
 
 Before deploying, customize these values in the payload files:
 
-1. **Channel name** - Replace `General` with your team's channel name
-2. **Message text** - Modify the `STRING` line with your preferred message
+1. **Channel/Recipient** - Replace `General` (Teams) or `team@example.com` (email) with your target
+2. **Message text** - Modify the `STRING` lines with your preferred message
 3. **Delays** - Adjust `DELAY` values (in milliseconds) based on target machine speed.
-   Slower machines may need longer delays for Teams to load.
+   Slower machines may need longer delays for the app to load.
 
 ## How to use
 
@@ -38,6 +41,18 @@ Before deploying, customize these values in the payload files:
 - `Win` - Open Start/Search
 - `Ctrl+E` - Search in Teams
 - `Alt+Shift+C` - Focus compose box
+
+### macOS (Mail)
+- `Cmd+N` - New message
+- `Cmd+Shift+D` - Send message
+
+### macOS (Outlook)
+- `Cmd+N` - New message
+- `Cmd+Enter` - Send message
+
+### Windows (Outlook)
+- `Ctrl+N` - New message
+- `Ctrl+Enter` - Send message
 
 ## Tips
 
