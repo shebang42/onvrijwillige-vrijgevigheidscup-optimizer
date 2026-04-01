@@ -1,0 +1,53 @@
+REM ============================================================
+REM Onvrijwillige Vrijgevigheidscup - Windows Payload
+REM ============================================================
+REM Sends a Teams message announcing cake because the user
+REM left their laptop unlocked.
+REM
+REM CONFIGURATION:
+REM   - CHANNEL_NAME: Change "General" to your team channel
+REM   - MESSAGE: Customize the message text below
+REM   - DELAYS: Adjust if Teams is slow to open on target machine
+REM ============================================================
+
+REM Wait for the Ducky to be recognized as a keyboard
+DELAY 2000
+
+REM --- Step 1: Open Microsoft Teams via Windows Search ---
+GUI
+DELAY 800
+STRING Microsoft Teams
+DELAY 1500
+ENTER
+
+REM Wait for Teams to open and become active
+DELAY 5000
+
+REM --- Step 2: Navigate to the target channel ---
+REM Ctrl+E opens the Search bar in Teams (same on Windows)
+CTRL e
+DELAY 800
+
+REM Type your channel name (CHANGE THIS to your channel)
+STRING General
+DELAY 1500
+
+REM Select the first search result
+ENTER
+DELAY 1500
+
+REM --- Step 3: Make sure focus is in the message compose box ---
+ESCAPE
+DELAY 300
+
+REM Use the keyboard shortcut to focus the compose box
+REM Alt+Shift+C focuses compose in Windows Teams
+ALT SHIFT c
+DELAY 500
+
+REM --- Step 4: Type the message ---
+STRING Hoi team! Ik had mijn laptop niet op slot staan... Dus ik trakteer volgende week op taart! Welke smaak willen jullie?
+DELAY 300
+
+REM --- Step 5: Send the message ---
+ENTER
