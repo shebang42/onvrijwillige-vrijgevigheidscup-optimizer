@@ -73,10 +73,18 @@ automate the translation.
 - `Ctrl+N` - New message
 - `Ctrl+Enter` - Send message
 
+## Disclaimer
+
+This project is intended **solely for security awareness** within your own team or
+organisation. Always get permission from management before deploying. The goal is to
+encourage colleagues to lock their screens — not to cause harm.
+
 ## Tips
 
 - **Test first** on your own machine with a text editor open to verify timing
-- **Adjust delays** generously - it's better to be too slow than to miss keystrokes
+- **Adjust delays** generously — it's better to be too slow than to miss keystrokes
 - The search step may return multiple results; ensure your channel name is specific enough
   to appear as the first result
 - If Teams is not already installed/signed in, the payload will not work
+- **Lock your screen!** The best defence is the habit this project tries to build:
+  `Cmd+Ctrl+Q` on macOS or `Win+L` on Windows
